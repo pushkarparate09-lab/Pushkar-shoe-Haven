@@ -1,0 +1,195 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="main-content" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-widest text-[#C85A32]">Product Editor</p>
+      <h1 class="font-serif text-3xl font-bold text-[#141413] mt-1">
+        <%= product ? `Edit: ${product.name}` : 'Add New Footwear' %>
+      </h1>
+    </div>
+    <a href="/admin/products" class="text-sm font-semibold text-[#C85A32] hover:underline">&larr; Back to Products</a>
+  </div>
+
+  <%- include('./_nav') %>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <!-- Product Details & Image Form -->
+    <form
+      action="<%= product ? `/admin/products/${product.id}?_csrf=${csrfToken}` : `/admin/products?_csrf=${csrfToken}` %>"
+      method="POST"
+      enctype="multipart/form-data"
+      class="lg:col-span-6 bg-white rounded-2xl border border-[#E5DDD0] p-6 space-y-4"
+    >
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <h2 class="font-serif text-xl font-bold">Details &amp; Image</h2>
+
+      <div>
+        <label for="p-name" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1">Product Name *</label>
+        <input id="p-name" name="name" type="text" required value="<%= product ? product.name : '' %>" class="form-control w-full px-3.5 py-2 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2]">
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="p-gender" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1">Department *</label>
+          <select id="p-gender" name="gender" required class="form-control w-full px-3 py-2 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2]">
+            <% genders.forEach(g => { %>
+              <option value="<%= g %>" <%= product && product.gender === g ? 'selected' : '' %>><%= g.charAt(0).toUpperCase() + g.slice(1) %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div>
+          <label for="p-cat" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1">Category *</label>
+          <select id="p-cat" name="category" required class="form-control w-full px-3 py-2 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2]">
+            <% categories.forEach(c => { %>
+              <option value="<%= c %>" <%= product && product.category === c ? 'selected' : '' %>><%= c.charAt(0).toUpperCase() + c.slice(1) %></option>
+            <% }) %>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="p-price" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1">Price (INR ₹) *</label>
+          <input id="p-price" name="price" type="number" min="1" required value="<%= product ? product.price : 2499 %>" class="form-control w-full px-3.5 py-2 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2]">
+        </div>
+        <div>
+          <label for="p-active" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1">Visibility</label>
+          <select id="p-active" name="is_active" class="form-control w-full px-3 py-2 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2]">
+            <option value="1" <%= !product || product.is_active ? 'selected' : '' %>>Active on Store</option>
+            <option value="0" <%= product && !product.is_active ? 'selected' : '' %>>Archived (Hidden)</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label for="p-desc" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1">Description *</label>
+        <textarea id="p-desc" name="description" rows="3" required class="form-control w-full px-3.5 py-2 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2]"><%= product ? product.description : '' %></textarea>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="p-mat" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1">Upper Material</label>
+          <input id="p-mat" name="material" type="text" value="<%= product ? product.material : 'Full-grain leather' %>" class="form-control w-full px-3.5 py-2 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2]">
+        </div>
+        <div>
+          <label for="p-sole" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1">Sole</label>
+          <input id="p-sole" name="sole" type="text" value="<%= product ? product.sole : 'Natural rubber outsole' %>" class="form-control w-full px-3.5 py-2 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2]">
+        </div>
+      </div>
+
+      <div class="space-y-2 pt-2 border-t border-[#E5DDD0]">
+        <label for="p-img-url" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54]">Image Path</label>
+        <input id="p-img-url" name="image_url" type="text" value="<%= product ? product.image_url : '' %>" placeholder="/images/shoes/my-shoe.jpg" class="form-control w-full px-3.5 py-2 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] font-mono text-xs">
+
+        <label for="p-img-file" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] pt-1">Or Upload Photo (JPG/PNG/WebP, max 5MB)</label>
+        <input id="p-img-file" name="imageFile" type="file" accept=".jpg,.jpeg,.png,.webp" class="block w-full text-xs text-[#5F5A54] file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:bg-[#F2ECE1] file:font-semibold hover:file:bg-[#E5DDD0]">
+
+        <% if (product && productImageExists(product.image_url)) { %>
+          <img src="<%= product.image_url %>" alt="<%= product.name %>" class="w-28 h-28 rounded-xl object-cover border border-[#E5DDD0] mt-2">
+        <% } %>
+      </div>
+
+      <% if (!product) { %>
+        <div class="pt-3 border-t border-[#E5DDD0] space-y-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-[#5F5A54]">Initial Size &amp; Colour Stock</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <input name="initial_size" type="text" value="UK 7" placeholder="Size" aria-label="Initial Size" class="px-3 py-2 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] text-xs">
+            <input name="initial_color" type="text" value="Classic Black" placeholder="Colour" aria-label="Initial Colour" class="px-3 py-2 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] text-xs">
+            <input name="initial_hex" type="color" value="#141413" aria-label="Colour Swatch" class="w-full h-10 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] p-1">
+            <input name="initial_stock" type="number" min="0" value="10" placeholder="Stock" aria-label="Initial Stock" class="px-3 py-2 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] text-xs">
+          </div>
+        </div>
+      <% } %>
+
+      <label class="flex items-center gap-2 text-sm font-medium pt-1">
+        <input type="checkbox" name="featured" value="1" <%= product && product.featured ? 'checked' : '' %> class="w-4 h-4 accent-[#C85A32]">
+        Feature on Home Page
+      </label>
+
+      <button type="submit" class="w-full py-3 rounded-full bg-[#141413] hover:bg-[#C85A32] text-[#FAF7F2] font-semibold text-sm cursor-pointer transition-colors">
+        <%= product ? 'Save Product Changes' : 'Create Product' %>
+      </button>
+    </form>
+
+    <!-- Variant Stock Matrix (Size + Colour) -->
+    <% if (product) { %>
+      <div class="lg:col-span-6 space-y-6">
+        <section class="bg-white rounded-2xl border border-[#E5DDD0] p-6 space-y-4">
+          <h2 class="font-serif text-xl font-bold">Add Size &amp; Colour Variant</h2>
+          <form action="/admin/products/<%= product.id %>/variants" method="POST" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+            <div>
+              <label for="v-size" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1">Size (e.g. UK 8)</label>
+              <input id="v-size" name="size" type="text" required placeholder="UK 8" class="form-control w-full px-3 py-2 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] text-sm">
+            </div>
+            <div>
+              <label for="v-color" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1">Colour Name</label>
+              <input id="v-color" name="color_name" type="text" required placeholder="Terracotta" class="form-control w-full px-3 py-2 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] text-sm">
+            </div>
+            <div>
+              <label for="v-hex" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1">Swatch Hex</label>
+              <input id="v-hex" name="color_hex" type="color" value="#C85A32" class="w-full h-11 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] p-1">
+            </div>
+            <div>
+              <label for="v-stock" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1">Stock Count</label>
+              <input id="v-stock" name="stock" type="number" min="0" required value="10" class="form-control w-full px-3 py-2 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] text-sm">
+            </div>
+            <div class="sm:col-span-2">
+              <button type="submit" class="w-full py-2.5 rounded-full bg-[#C85A32] hover:bg-[#9E3B19] text-white text-xs font-semibold cursor-pointer">
+                Add / Update Variant
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="bg-white rounded-2xl border border-[#E5DDD0] p-6">
+          <h2 class="font-serif text-xl font-bold mb-4">Stock by Size &amp; Colour (<%= product.variants.length %>)</h2>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <caption class="visually-hidden">Product inventory variants by size and colour</caption>
+              <thead class="border-b border-[#E5DDD0] text-[#5F5A54]">
+                <tr>
+                  <th scope="col" class="py-2 pr-2">Size</th>
+                  <th scope="col" class="py-2 pr-2">Colour</th>
+                  <th scope="col" class="py-2 pr-2">Stock</th>
+                  <th scope="col" class="py-2 text-right">Remove</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#F2ECE1]">
+                <% product.variants.forEach(v => { %>
+                  <tr>
+                    <td class="py-2.5 pr-2 font-bold"><%= v.size %></td>
+                    <td class="py-2.5 pr-2">
+                      <span class="inline-flex items-center gap-1.5">
+                        <span class="w-3 h-3 rounded-full border border-black/20" style="background-color: <%= v.color_hex %>;"></span>
+                        <%= v.color_name %>
+                      </span>
+                    </td>
+                    <td class="py-2.5 pr-2">
+                      <form action="/admin/variants/<%= v.id %>/stock" method="POST" class="inline-flex items-center gap-1.5">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <label for="st-<%= v.id %>" class="visually-hidden">Stock for <%= v.size %> <%= v.color_name %></label>
+                        <input id="st-<%= v.id %>" name="stock" type="number" min="0" value="<%= v.stock %>" class="w-16 px-2 py-1 rounded-lg border border-[#E5DDD0] bg-[#FAF7F2] text-center font-semibold">
+                        <button type="submit" class="px-2.5 py-1 rounded-lg bg-[#F2ECE1] hover:bg-[#E5DDD0] font-semibold cursor-pointer">Save</button>
+                      </form>
+                    </td>
+                    <td class="py-2.5 text-right">
+                      <form action="/admin/variants/<%= v.id %>/delete" method="POST">
+                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                        <button type="submit" class="text-red-700 hover:underline font-semibold cursor-pointer">Delete</button>
+                      </form>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    <% } %>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

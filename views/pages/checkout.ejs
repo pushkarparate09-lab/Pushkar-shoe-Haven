@@ -1,0 +1,98 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="main-content" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <div class="border-b border-[#E5DDD0] pb-6 mb-8">
+    <p class="text-xs font-bold uppercase tracking-widest text-[#C85A32]">Step 2 of 2</p>
+    <h1 class="font-serif text-3xl font-bold text-[#141413] mt-1">Cash on Delivery Checkout</h1>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+    <form action="/checkout" method="POST" class="lg:col-span-7 bg-white rounded-2xl border border-[#E5DDD0] p-6 sm:p-8 space-y-5">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <h2 class="font-serif text-xl font-bold">Delivery Details (India)</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div>
+          <label for="co-name" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1">Recipient Name <span aria-hidden="true">*</span></label>
+          <input id="co-name" name="customer_name" type="text" autocomplete="name" required minlength="2" value="<%= form.customer_name %>" class="form-control w-full px-4 py-2.5 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2]">
+        </div>
+        <div>
+          <label for="co-contact" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1">Mobile / Contact <span aria-hidden="true">*</span></label>
+          <input id="co-contact" name="customer_contact" type="tel" autocomplete="tel" required pattern="[0-9+\-\s]{10,15}" value="<%= form.customer_contact %>" class="form-control w-full px-4 py-2.5 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2]">
+        </div>
+      </div>
+
+      <div>
+        <label for="co-email" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1">Confirmation Email <span aria-hidden="true">*</span></label>
+        <input id="co-email" name="customer_email" type="email" autocomplete="email" required value="<%= form.customer_email %>" class="form-control w-full px-4 py-2.5 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2]">
+      </div>
+
+      <div>
+        <label for="co-addr" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1">Street Address / House No. / Landmark <span aria-hidden="true">*</span></label>
+        <textarea id="co-addr" name="shipping_address" rows="3" autocomplete="street-address" required minlength="8" class="form-control w-full px-4 py-2.5 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2]"><%= form.shipping_address %></textarea>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div>
+          <label for="co-city" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1">City <span aria-hidden="true">*</span></label>
+          <input id="co-city" name="city" type="text" autocomplete="address-level2" required minlength="2" value="<%= form.city %>" class="form-control w-full px-4 py-2.5 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2]">
+        </div>
+        <div>
+          <label for="co-state" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1">State <span aria-hidden="true">*</span></label>
+          <input id="co-state" name="state" type="text" autocomplete="address-level1" required minlength="2" value="<%= form.state %>" class="form-control w-full px-4 py-2.5 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2]">
+        </div>
+        <div>
+          <label for="co-pin" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1">PIN Code <span aria-hidden="true">*</span></label>
+          <input id="co-pin" name="pincode" type="text" autocomplete="postal-code" inputmode="numeric" required pattern="[1-9][0-9]{5}" maxlength="6" placeholder="302001" value="<%= form.pincode %>" data-error="co-pin-err" class="form-control w-full px-4 py-2.5 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2]">
+          <div id="co-pin-err" class="error-msg">Enter a valid 6-digit Indian PIN code.</div>
+        </div>
+      </div>
+
+      <div>
+        <label for="co-notes" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1">Delivery Note (Optional)</label>
+        <input id="co-notes" name="notes" type="text" maxlength="300" placeholder="Preferred delivery window or gate instructions" value="<%= form.notes %>" class="form-control w-full px-4 py-2.5 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2]">
+      </div>
+
+      <div class="p-4 rounded-xl bg-[#F2ECE1] border border-[#E5DDD0] text-sm">
+        <p class="font-bold text-[#141413]">Payment Method: Cash on Delivery (COD)</p>
+        <p class="text-xs text-[#5F5A54] mt-1">No online prepayment required. Pay <%= formatINR(cart.totalAmount) %> when your parcel arrives.</p>
+      </div>
+
+      <button type="submit" class="w-full py-3.5 rounded-full bg-[#C85A32] hover:bg-[#9E3B19] text-white font-semibold text-sm cursor-pointer transition-colors">
+        Place COD Order (<%= formatINR(cart.totalAmount) %>)
+      </button>
+    </form>
+
+    <aside class="lg:col-span-5 bg-white rounded-2xl border border-[#E5DDD0] p-6 space-y-4">
+      <h2 class="font-serif text-xl font-bold">Items in Your Order</h2>
+      <ul class="divide-y divide-[#E5DDD0]">
+        <% cart.items.forEach(item => { %>
+          <li class="py-3 flex items-center justify-between gap-3 text-sm">
+            <div class="flex items-center gap-3">
+              <div class="w-14 h-14 rounded-lg bg-[#F5F2EC] border border-[#E5DDD0] overflow-hidden shrink-0">
+                <% if (productImageExists(item.image_url)) { %>
+                  <img src="<%= item.image_url %>" alt="<%= item.name %>" class="w-full h-full object-cover">
+                <% } else { %>
+                  <div class="w-full h-full flex items-center justify-center"><img src="/images/logo-mark.svg" alt="<%= item.name %>" class="w-7 h-7"></div>
+                <% } %>
+              </div>
+              <div>
+                <p class="font-semibold text-[#141413]"><%= item.name %></p>
+                <p class="text-xs text-[#5F5A54]"><%= item.size %> &middot; <%= item.color_name %> &times; <%= item.quantity %></p>
+              </div>
+            </div>
+            <span class="font-semibold"><%= formatINR(item.lineTotal) %></span>
+          </li>
+        <% }) %>
+      </ul>
+      <dl class="space-y-2 text-sm border-t border-[#E5DDD0] pt-4">
+        <div class="flex justify-between"><dt class="text-[#5F5A54]">Subtotal</dt><dd><%= formatINR(cart.subtotal) %></dd></div>
+        <div class="flex justify-between"><dt class="text-[#5F5A54]">Shipping</dt><dd><%= cart.shippingFee === 0 ? 'Free' : formatINR(cart.shippingFee) %></dd></div>
+        <div class="flex justify-between text-base font-bold pt-2 border-t border-[#E5DDD0]"><dt>Total Payable on Delivery</dt><dd><%= formatINR(cart.totalAmount) %></dd></div>
+      </dl>
+    </aside>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

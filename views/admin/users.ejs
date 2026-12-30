@@ -1,0 +1,61 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <div class="mb-6">
+    <p class="text-xs font-bold uppercase tracking-widest text-[#C85A32]">Customer Directory</p>
+    <h1 class="font-serif text-3xl font-bold text-[#141413] mt-1">Manage Users (<%= users.length %>)</h1>
+  </div>
+
+  <%- include('./_nav') %>
+
+  <div class="bg-white rounded-2xl border border-[#E5DDD0] overflow-x-auto">
+    <table class="w-full text-left text-sm border-collapse">
+      <caption class="visually-hidden">Registered customer accounts</caption>
+      <thead class="bg-[#F2ECE1] text-xs uppercase tracking-wider text-[#5F5A54]">
+        <tr>
+          <th scope="col" class="px-4 py-3">Name</th>
+          <th scope="col" class="px-4 py-3">Email &amp; Contact</th>
+          <th scope="col" class="px-4 py-3">Address</th>
+          <th scope="col" class="px-4 py-3">Orders</th>
+          <th scope="col" class="px-4 py-3">Status</th>
+          <th scope="col" class="px-4 py-3 text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-[#E5DDD0]">
+        <% users.forEach(u => { %>
+          <tr>
+            <td class="px-4 py-3 font-semibold"><%= u.name %></td>
+            <td class="px-4 py-3 text-xs">
+              <div><%= u.email %></div>
+              <div class="text-[#5F5A54]"><%= u.contact %></div>
+            </td>
+            <td class="px-4 py-3 text-xs max-w-xs"><%= u.address %></td>
+            <td class="px-4 py-3 font-semibold"><%= u.order_count %></td>
+            <td class="px-4 py-3 text-xs">
+              <span class="px-2.5 py-1 rounded-full font-semibold <%= u.is_blocked ? 'bg-red-100 text-red-800' : 'bg-emerald-100 text-emerald-800' %>">
+                <%= u.is_blocked ? 'Blocked' : 'Active' %>
+              </span>
+            </td>
+            <td class="px-4 py-3 text-right">
+              <div class="inline-flex items-center gap-2">
+                <form action="/admin/users/<%= u.id %>/toggle-block" method="POST">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <button type="submit" class="px-3 py-1.5 rounded-lg bg-[#F2ECE1] hover:bg-[#E5DDD0] text-xs font-semibold cursor-pointer">
+                    <%= u.is_blocked ? 'Unblock' : 'Block' %>
+                  </button>
+                </form>
+                <form action="/admin/users/<%= u.id %>/delete" method="POST" onsubmit="return confirm('Delete user <%= u.email %> and their order history?');">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <button type="submit" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-800 text-xs font-semibold cursor-pointer">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

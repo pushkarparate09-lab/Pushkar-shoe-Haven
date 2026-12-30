@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 64" width="180" height="64" role="img" aria-label="Pushkar Shoe Haven Side Emblem">
+  <!-- Minimalist Athletic Side-Quarter Brand Mark (like Puma/Campus) + PSH Seal -->
+  <g opacity="0.92">
+    <!-- Dynamic Sweeping Wing-Form -->
+    <path d="M10 42 C32 42 56 28 84 14 C72 28 52 44 20 48 C14 49 8 46 10 42 Z" fill="#0E2954"/>
+    <path d="M18 48 C44 48 68 35 94 22 C84 34 62 49 28 52 C22 53 16 50 18 48 Z" fill="#2563EB"/>
+    <text x="98" y="34" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="800" letter-spacing="1.2" fill="#0E2954">PUSHKAR</text>
+    <text x="99" y="47" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" font-weight="800" letter-spacing="2.4" fill="#0E2954">SHOE HAVEN</text>
+  </g>
+</svg>

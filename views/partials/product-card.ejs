@@ -1,0 +1,79 @@
+<%
+  const inWishlist = wishlistIds && wishlistIds.includes(product.id);
+  const hasRealImg = typeof productImageExists === 'function' ? productImageExists(product.image_url) : true;
+  const primaryColor = (product.colors && product.colors[0]) ? product.colors[0].hex : '#C85A32';
+%>
+<article class="shoe-card group bg-white rounded-2xl border border-[#E5DDD0] overflow-hidden flex flex-col shadow-xs hover:shadow-lg reveal-on-scroll">
+  <div class="relative aspect-square bg-[#F5F2EC] overflow-hidden">
+    <a href="/product/<%= product.slug %>" class="block w-full h-full">
+      <% if (hasRealImg) { %>
+        <img
+          src="<%= product.image_url %>"
+          alt="<%= product.name %> — <%= product.gender %> <%= product.category %> footwear"
+          loading="lazy"
+          class="shoe-img w-full h-full object-cover object-center"
+        >
+      <% } else { %>
+        <!-- Studio surface fallback when local photo is awaiting upload (no text placeholder or cartoon) -->
+        <div class="w-full h-full flex flex-col items-center justify-center relative" style="background: radial-gradient(circle at 50% 42%, #FAF7F2 0%, #EAE3D5 78%);">
+          <div class="w-36 h-36 rounded-full opacity-25 blur-xl" style="background-color: <%= primaryColor %>;"></div>
+          <div class="absolute bottom-6 inset-x-8 h-6 rounded-full bg-black/10 blur-md"></div>
+          <img src="/images/logo-mark.svg" alt="<%= product.name %>" class="w-20 h-20 opacity-90 drop-shadow-md relative z-10">
+        </div>
+      <% } %>
+    </a>
+
+    <!-- Signature Pushkar Shoe Haven Circular Emblem displayed on every shoe showcase -->
+    <div class="shoe-brand-crest absolute top-3 left-3 px-2 py-1 rounded-full flex items-center gap-1.5 pointer-events-none shadow-sm">
+      <img src="/images/logo-mark.svg" alt="" aria-hidden="true" width="22" height="22" class="w-5.5 h-5.5 rounded-full">
+      <span class="text-[10px] font-bold tracking-wider uppercase text-[#0E2954]">PUSHKAR</span>
+    </div>
+
+    <!-- Category / Stock pill -->
+    <div class="absolute bottom-3 left-3 flex items-center gap-1.5 pointer-events-none">
+      <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wide bg-[#141413]/85 text-[#FAF7F2]">
+        <%= product.gender %> &middot; <%= product.category %>
+      </span>
+      <% if (product.totalStock <= 0) { %>
+        <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-red-700 text-white">Out of stock</span>
+      <% } %>
+    </div>
+
+    <!-- Wishlist toggle -->
+    <form action="/wishlist/toggle" method="POST" class="absolute top-3 right-3">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <input type="hidden" name="productId" value="<%= product.id %>">
+      <input type="hidden" name="redirectTo" value="<%= currentPath %>">
+      <button
+        type="submit"
+        aria-pressed="<%= inWishlist ? 'true' : 'false' %>"
+        aria-label="<%= inWishlist ? 'Remove ' + product.name + ' from wishlist' : 'Add ' + product.name + ' to wishlist' %>"
+        class="w-9 h-9 rounded-full bg-white/90 hover:bg-white border border-[#E5DDD0] flex items-center justify-center shadow-xs cursor-pointer transition-colors"
+      >
+        <svg aria-hidden="true" class="w-4.5 h-4.5 <%= inWishlist ? 'fill-[#C85A32] stroke-[#C85A32]' : 'fill-none stroke-[#141413]' %>" viewBox="0 0 24 24" stroke-width="2">
+          <path d="M12 21s-7-4.4-9.5-8.6C.6 9.1 2.2 5 6 4.4c2.1-.3 4.2.7 6 2.6 1.8-1.9 3.9-2.9 6-2.6 3.8.6 5.4 4.7 3.5 8C19 16.6 12 21 12 21z"/>
+        </svg>
+      </button>
+    </form>
+  </div>
+
+  <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
+    <div>
+      <h3 class="font-serif text-lg font-bold text-[#141413] leading-snug">
+        <a href="/product/<%= product.slug %>" class="hover:text-[#C85A32] transition-colors">
+          <%= product.name %>
+        </a>
+      </h3>
+      <p class="text-xs text-[#5F5A54] mt-1 line-clamp-2"><%= product.material %></p>
+    </div>
+
+    <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#F2ECE1]">
+      <span class="text-base font-bold text-[#141413]"><%= formatINR(product.price) %></span>
+      <div class="flex items-center gap-1.5" aria-label="Available colours">
+        <% (product.colors || []).forEach(c => { %>
+          <span title="<%= c.name %>" class="w-4 h-4 rounded-full border border-black/20 inline-block" style="background-color: <%= c.hex %>;"></span>
+        <% }) %>
+      </div>
+    </div>
+  </div>
+</article>

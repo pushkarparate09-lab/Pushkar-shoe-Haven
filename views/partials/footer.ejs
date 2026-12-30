@@ -1,0 +1,73 @@
+<footer class="mt-auto bg-[#141413] text-[#FAF7F2] border-t border-[#272523]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <!-- Brand -->
+      <div class="space-y-4">
+        <a href="/" class="inline-flex items-center gap-3" aria-label="Pushkar Shoe Haven Home">
+          <img src="/images/logo-mark.svg" alt="" aria-hidden="true" width="44" height="44" class="w-11 h-11">
+          <div>
+            <span class="block font-serif text-lg font-bold tracking-wide text-[#FAF7F2]">PUSHKAR</span>
+            <span class="block text-[11px] font-bold tracking-[0.25em] text-[#D4A853]">SHOE HAVEN</span>
+          </div>
+        </a>
+        <p class="text-sm text-[#D6C6B2] leading-relaxed">
+          Thoughtfully curated footwear for men, women, and kids across India. Standardized UK/India sizing and Cash on Delivery nationwide.
+        </p>
+        <p class="text-xs text-[#9E978E]">
+          <%= brand.city %> &middot; <%= brand.supportEmail %>
+        </p>
+      </div>
+
+      <!-- Shop -->
+      <div>
+        <h2 class="text-xs font-bold uppercase tracking-widest text-[#D4A853] mb-4">Collections</h2>
+        <ul class="space-y-2.5 text-sm text-[#E5DDD0]">
+          <li><a href="/shop" class="hover:text-white">All Footwear</a></li>
+          <li><a href="/shop?gender=men" class="hover:text-white">Men's Footwear</a></li>
+          <li><a href="/shop?gender=women" class="hover:text-white">Women's Footwear</a></li>
+          <li><a href="/shop?gender=kids" class="hover:text-white">Kids' Footwear</a></li>
+          <li><a href="/shop?category=sneakers" class="hover:text-white">Sneakers &amp; Runners</a></li>
+          <li><a href="/shop?category=heels" class="hover:text-white">Heels &amp; Flats</a></li>
+        </ul>
+      </div>
+
+      <!-- Customer Care -->
+      <div>
+        <h2 class="text-xs font-bold uppercase tracking-widest text-[#D4A853] mb-4">Customer Care</h2>
+        <ul class="space-y-2.5 text-sm text-[#E5DDD0]">
+          <li><a href="/orders" class="hover:text-white">Track &amp; Manage Orders</a></li>
+          <li><a href="/wishlist" class="hover:text-white">Saved Wishlist</a></li>
+          <li><a href="/cart" class="hover:text-white">Shopping Bag</a></li>
+          <li><button type="button" data-open-size-guide class="hover:text-white cursor-pointer text-left">UK / India Size Guide</button></li>
+          <li><a href="/blog" class="hover:text-white">Footwear Journal</a></li>
+          <li><a href="/admin/login" class="hover:text-white">Store Admin</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal & Compliance -->
+      <div>
+        <h2 class="text-xs font-bold uppercase tracking-widest text-[#D4A853] mb-4">Legal &amp; Privacy</h2>
+        <ul class="space-y-2.5 text-sm text-[#E5DDD0]">
+          <li><a href="/legal/terms" class="hover:text-white">Terms &amp; Conditions</a></li>
+          <li><a href="/legal/privacy" class="hover:text-white">Privacy Policy</a></li>
+          <li><a href="/legal/cookies" class="hover:text-white">Cookie Policy</a></li>
+          <li><a href="/legal/gdpr" class="hover:text-white">GDPR &amp; Data Rights</a></li>
+          <li><button type="button" id="manage-cookie-prefs" class="hover:text-white cursor-pointer text-left underline decoration-[#D4A853]/60 underline-offset-4">Cookie Preferences</button></li>
+          <li><a href="/sitemap.xml" class="hover:text-white">XML Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-12 pt-6 border-t border-[#272523] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#9E978E]">
+      <p>&copy; <%= new Date().getFullYear() %> Pushkar Shoe Haven. All rights reserved.</p>
+      <p>Cash on Delivery across India &middot; Prices inclusive of applicable taxes in INR (&#8377;)</p>
+    </div>
+  </div>
+</footer>
+
+<%- include('./size-guide-dialog') %>
+<%- include('./cookie-banner') %>
+
+<script src="/js/main.js" defer></script>
+</body>
+</html>

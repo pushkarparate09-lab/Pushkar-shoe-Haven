@@ -1,0 +1,205 @@
+@import "tailwindcss";
+@source "../../views/**/*.ejs";
+@source "../../public/js/**/*.js";
+
+@theme {
+  --color-cream: #FAF7F2;
+  --color-sand: #F2ECE1;
+  --color-stone: #E5DDD0;
+  --color-charcoal: #141413;
+  --color-ink: #272523;
+  --color-muted: #5F5A54;
+  --color-terracotta: #C85A32;
+  --color-terracotta-dark: #9E3B19;
+  --color-gold: #D4A853;
+  --font-serif: "Georgia", "Times New Roman", serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #FAF7F2;
+    color: #141413;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  :where(a:any-link, button, input, select, textarea, summary):focus-visible {
+    outline: 3px solid #C85A32;
+    outline-offset: 2px;
+  }
+}
+
+/* Visually hidden utility (accessible to screen readers; focusable skip link reveals itself) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  background: #141413;
+  color: #FAF7F2;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Native <dialog> modal scroll containment & styling per Modern Web Guidance */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  border: 1px solid #E5DDD0;
+  border-radius: 1.25rem;
+  padding: 0;
+  background: #FAF7F2;
+  color: #141413;
+  max-width: min(92vw, 48rem);
+  width: 100%;
+  box-shadow: 0 25px 50px -12px rgba(20, 20, 19, 0.25);
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(20, 20, 19, 0.58);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog[open] {
+    animation: dialog-pop 0.22s ease-out;
+  }
+}
+
+@keyframes dialog-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Floating hero shoe animation - strictly gated to prefers-reduced-motion: no-preference */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hero-float {
+    0%, 100% {
+      transform: translateY(0px) rotate(-1.5deg);
+    }
+    50% {
+      transform: translateY(-14px) rotate(1deg);
+    }
+  }
+
+  .hero-shoe-float {
+    animation: hero-float 5.5s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  .hero-shoe-float.is-paused {
+    animation-play-state: paused;
+  }
+}
+
+/* Card hover elevation - compositor-friendly transform & shadow */
+.shoe-card {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.shoe-card .shoe-img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .shoe-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .shoe-card:hover .shoe-img {
+    transform: scale(1.04);
+  }
+}
+
+/* Scroll-driven reveal animations with IntersectionObserver fallback */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes psh-scroll-reveal {
+      from {
+        opacity: 0.15;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal-on-scroll {
+      animation: psh-scroll-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 28%;
+    }
+  }
+
+  @supports not ((animation-timeline: view()) and (animation-range: entry)) {
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+    }
+
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Accessible post-interaction form validation (:user-invalid + fallback class) */
+.form-control {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 46px;
+}
+
+.error-msg {
+  display: none;
+  color: #b91c1c;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+:is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) {
+  border-color: #b91c1c !important;
+  background-color: #fef2f2;
+}
+
+:is(input, select, textarea):is(:user-invalid, .user-invalid-fallback) + .error-msg {
+  display: block;
+}
+
+/* Brand Logo Crest Overlay on Shoe Frames */
+.shoe-brand-crest {
+  backdrop-filter: blur(6px);
+  background: rgba(250, 247, 242, 0.88);
+  border: 1px solid rgba(20, 20, 19, 0.12);
+}

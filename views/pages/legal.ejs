@@ -1,0 +1,47 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="main-content" class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <article class="bg-white rounded-3xl border border-[#E5DDD0] p-6 sm:p-10 space-y-6">
+    <header class="border-b border-[#E5DDD0] pb-5">
+      <p class="text-xs font-bold uppercase tracking-widest text-[#C85A32]">Legal &amp; Compliance</p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-[#141413] mt-1"><%= page.title %></h1>
+      <p class="text-sm text-[#5F5A54] mt-1"><%= page.subtitle %> &middot; Last updated: December 2026</p>
+    </header>
+
+    <div class="space-y-5 text-sm sm:text-base text-[#272523] leading-relaxed">
+      <% if (docKey === 'terms') { %>
+        <h2 class="font-serif text-xl font-bold text-[#141413]">1. General Terms</h2>
+        <p>Welcome to <strong>Pushkar Shoe Haven</strong>. By browsing our catalog or placing an order, you agree to provide accurate delivery and contact details for shipments within India.</p>
+        <h2 class="font-serif text-xl font-bold text-[#141413]">2. Pricing &amp; Cash on Delivery</h2>
+        <p>All product prices are listed in Indian Rupees (&#8377; / INR). Orders of &#8377;1,999 or above qualify for free standard shipping across India; orders below &#8377;1,999 carry a flat &#8377;99 delivery fee. Payment is collected via Cash on Delivery (COD) at your doorstep.</p>
+        <h2 class="font-serif text-xl font-bold text-[#141413]">3. Order Cancellation Before Shipping</h2>
+        <p>You may cancel any order from your <a href="/orders" class="text-[#C85A32] underline">My Orders</a> page while its status is <em>Pending</em> or <em>Confirmed</em>. Once an order is marked <em>Shipped</em>, cancellation is unavailable online.</p>
+      <% } else if (docKey === 'privacy') { %>
+        <h2 class="font-serif text-xl font-bold text-[#141413]">1. Information We Collect</h2>
+        <p>When you create a customer account or place a Cash on Delivery order, we collect your name, email address, phone number, and Indian delivery address solely to process orders and maintain your order history.</p>
+        <h2 class="font-serif text-xl font-bold text-[#141413]">2. Data Security</h2>
+        <p>Account passwords are stored as cryptographic hashes rather than plain text. All state-changing forms use CSRF protection and parameterized SQLite queries. We never sell or rent customer contact details to third-party marketers.</p>
+        <h2 class="font-serif text-xl font-bold text-[#141413]">3. Contact</h2>
+        <p>For privacy inquiries, write to <a href="mailto:<%= brand.supportEmail %>" class="text-[#C85A32] underline"><%= brand.supportEmail %></a>.</p>
+      <% } else if (docKey === 'cookies') { %>
+        <h2 class="font-serif text-xl font-bold text-[#141413]">1. How We Use Cookies</h2>
+        <p>Pushkar Shoe Haven uses strictly necessary session cookies (<code>connect.sid</code>) to preserve your shopping bag, login session, and CSRF security token.</p>
+        <h2 class="font-serif text-xl font-bold text-[#141413]">2. Consent Choice</h2>
+        <p>Our cookie banner offers clear <strong>Accept</strong> and <strong>Reject</strong> options, stored in <code>psh_cookie_consent</code>. Rejecting non-essential cookies keeps essential bag and login functionality working without storing optional preferences.</p>
+        <p>You can update your preference anytime via the <em>Cookie Preferences</em> button in the footer.</p>
+      <% } else if (docKey === 'gdpr') { %>
+        <h2 class="font-serif text-xl font-bold text-[#141413]">1. Lawful Basis &amp; Transparency</h2>
+        <p>In alignment with GDPR principles and India's Digital Personal Data Protection standards, we process customer data strictly for order fulfillment (contractual necessity) and explicit account preferences (consent).</p>
+        <h2 class="font-serif text-xl font-bold text-[#141413]">2. Your Data Rights</h2>
+        <ul class="list-disc pl-6 space-y-2">
+          <li><strong>Right of Access &amp; Rectification:</strong> View and update your personal details anytime from <a href="/account" class="text-[#C85A32] underline">My Account</a>.</li>
+          <li><strong>Right to Erasure:</strong> Request complete account deletion by contacting <a href="mailto:<%= brand.supportEmail %>" class="text-[#C85A32] underline"><%= brand.supportEmail %></a>.</li>
+          <li><strong>Right to Withdraw Consent:</strong> Change cookie consent anytime using the Cookie Preferences control in the footer.</li>
+        </ul>
+      <% } %>
+    </div>
+  </article>
+</main>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,74 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-widest text-[#C85A32]">Catalog &amp; Inventory</p>
+      <h1 class="font-serif text-3xl font-bold text-[#141413] mt-1">Manage Products (<%= products.length %>)</h1>
+    </div>
+    <a href="/admin/products/new" class="px-5 py-2.5 rounded-full bg-[#141413] hover:bg-[#C85A32] text-[#FAF7F2] text-xs font-semibold transition-colors">
+      + Add New Shoe
+    </a>
+  </div>
+
+  <%- include('./_nav') %>
+
+  <div class="bg-white rounded-2xl border border-[#E5DDD0] overflow-x-auto">
+    <table class="w-full text-left text-sm border-collapse">
+      <caption class="visually-hidden">All footwear products and inventory totals</caption>
+      <thead class="bg-[#F2ECE1] text-xs uppercase tracking-wider text-[#5F5A54]">
+        <tr>
+          <th scope="col" class="px-4 py-3">Shoe</th>
+          <th scope="col" class="px-4 py-3">Dept / Category</th>
+          <th scope="col" class="px-4 py-3">Price</th>
+          <th scope="col" class="px-4 py-3">Variants</th>
+          <th scope="col" class="px-4 py-3">Total Stock</th>
+          <th scope="col" class="px-4 py-3">Status</th>
+          <th scope="col" class="px-4 py-3 text-right">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-[#E5DDD0]">
+        <% products.forEach(p => { %>
+          <tr>
+            <td class="px-4 py-3">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-lg bg-[#F5F2EC] border border-[#E5DDD0] overflow-hidden shrink-0">
+                  <% if (productImageExists(p.image_url)) { %>
+                    <img src="<%= p.image_url %>" alt="<%= p.name %>" class="w-full h-full object-cover">
+                  <% } else { %>
+                    <div class="w-full h-full flex items-center justify-center"><img src="/images/logo-mark.svg" alt="<%= p.name %>" class="w-6 h-6"></div>
+                  <% } %>
+                </div>
+                <div>
+                  <p class="font-semibold text-[#141413]"><%= p.name %></p>
+                  <p class="text-xs text-[#5F5A54] font-mono"><%= p.image_url %></p>
+                </div>
+              </div>
+            </td>
+            <td class="px-4 py-3 capitalize text-xs"><%= p.gender %> &middot; <%= p.category %></td>
+            <td class="px-4 py-3 font-semibold"><%= formatINR(p.price) %></td>
+            <td class="px-4 py-3 text-xs"><%= p.variants.length %></td>
+            <td class="px-4 py-3 font-bold <%= p.totalStock <= 10 ? 'text-amber-800' : 'text-emerald-800' %>"><%= p.totalStock %></td>
+            <td class="px-4 py-3 text-xs">
+              <span class="px-2.5 py-1 rounded-full font-semibold <%= p.is_active ? 'bg-emerald-100 text-emerald-800' : 'bg-stone-200 text-stone-700' %>">
+                <%= p.is_active ? 'Active' : 'Archived' %>
+              </span>
+            </td>
+            <td class="px-4 py-3 text-right">
+              <div class="inline-flex items-center gap-2">
+                <a href="/admin/products/<%= p.id %>/edit" class="px-3 py-1.5 rounded-lg bg-[#F2ECE1] hover:bg-[#E5DDD0] text-xs font-semibold">Edit &amp; Stock</a>
+                <form action="/admin/products/<%= p.id %>/delete" method="POST" onsubmit="return confirm('Delete or archive <%= p.name %>?');">
+                  <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                  <button type="submit" class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-800 text-xs font-semibold cursor-pointer">Delete</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

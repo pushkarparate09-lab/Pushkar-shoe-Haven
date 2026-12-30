@@ -1,0 +1,46 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="main-content" class="flex-1 max-w-lg w-full mx-auto px-4 py-12">
+  <div class="bg-white rounded-3xl border border-[#E5DDD0] p-6 sm:p-8 shadow-sm">
+    <div class="text-center mb-6">
+      <img src="/images/logo-mark.svg" alt="" aria-hidden="true" width="48" height="48" class="w-12 h-12 mx-auto mb-3">
+      <h1 class="font-serif text-3xl font-bold text-[#141413]">Sign In</h1>
+      <p class="text-sm text-[#5F5A54] mt-1">Access your wishlist, shopping bag, and COD orders.</p>
+    </div>
+
+    <form action="/login" method="POST" class="space-y-4">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <input type="hidden" name="next" value="<%= nextUrl || '/account' %>">
+
+      <div>
+        <label for="login-email" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1">Email Address</label>
+        <input id="login-email" name="email" type="email" autocomplete="username" autocorrect="off" autocapitalize="none" spellcheck="false" required value="<%= email || '' %>" data-error="login-email-err" class="form-control w-full px-4 py-2.5 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2]">
+        <div id="login-email-err" class="error-msg">Enter a valid email address.</div>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between mb-1">
+          <label for="login-password" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54]">Password</label>
+          <button type="button" data-toggle-password="login-password" aria-pressed="false" class="text-xs font-semibold text-[#C85A32] hover:underline cursor-pointer">Show</button>
+        </div>
+        <input id="login-password" name="password" type="password" autocomplete="current-password" required data-error="login-pass-err" class="form-control w-full px-4 py-2.5 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2]">
+        <div id="login-pass-err" class="error-msg">Please enter your password.</div>
+      </div>
+
+      <button type="submit" class="w-full py-3.5 rounded-full bg-[#141413] hover:bg-[#C85A32] text-[#FAF7F2] font-semibold text-sm cursor-pointer transition-colors">
+        Sign In
+      </button>
+    </form>
+
+    <div class="mt-6 pt-5 border-t border-[#E5DDD0] text-center space-y-3 text-sm">
+      <p class="text-[#5F5A54]">New to Pushkar Shoe Haven? <a href="/register" class="font-semibold text-[#C85A32] hover:underline">Create an account</a></p>
+      <p class="text-xs text-[#5F5A54] bg-[#F2ECE1] rounded-xl p-3">
+        Demo Customer: <code>aarav@example.in</code> / <code>Demo@1234</code><br>
+        Store Admin? <a href="/admin/login" class="font-semibold text-[#141413] underline">Go to Admin Login</a>
+      </p>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

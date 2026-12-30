@@ -1,0 +1,247 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="main-content" class="flex-1">
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-[#FAF7F2] via-[#F2ECE1] to-[#EADFCF] border-b border-[#E5DDD0]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 space-y-6">
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/80 border border-[#E5DDD0] text-xs font-semibold tracking-wider uppercase text-[#9E3B19]">
+          <img src="/images/logo-mark.svg" alt="" aria-hidden="true" width="18" height="18" class="w-4.5 h-4.5">
+          <span>Crafted for Indian Streets &amp; Celebrations</span>
+        </div>
+
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-[#141413] leading-[1.08] tracking-tight">
+          Footwear Built for Every Mile &amp; Occasion.
+        </h1>
+
+        <p class="text-base sm:text-lg text-[#5F5A54] max-w-xl leading-relaxed">
+          Explore 24 thoughtfully curated silhouettes across sneakers, running shoes, formals, casuals, sandals, heels, and flats for men, women, and kids—backed by UK/India sizing and Cash on Delivery across India.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="/shop" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#141413] hover:bg-[#C85A32] text-[#FAF7F2] font-semibold text-sm transition-colors shadow-md">
+            Explore Collection
+          </a>
+          <button type="button" data-open-size-guide class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-white hover:bg-[#F2ECE1] text-[#141413] border border-[#E5DDD0] font-semibold text-sm cursor-pointer transition-colors">
+            UK / India Size Guide
+          </button>
+        </div>
+
+        <dl class="grid grid-cols-3 gap-4 pt-4 border-t border-[#E5DDD0] max-w-lg text-sm">
+          <div>
+            <dt class="text-[#5F5A54] text-xs uppercase tracking-wider">Categories</dt>
+            <dd class="font-serif text-xl font-bold text-[#141413] mt-0.5">7 Styles</dd>
+          </div>
+          <div>
+            <dt class="text-[#5F5A54] text-xs uppercase tracking-wider">Payment</dt>
+            <dd class="font-serif text-xl font-bold text-[#141413] mt-0.5">Pan-India COD</dd>
+          </div>
+          <div>
+            <dt class="text-[#5F5A54] text-xs uppercase tracking-wider">Sizing</dt>
+            <dd class="font-serif text-xl font-bold text-[#141413] mt-0.5">UK / India</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Floating Hero Shoe Showcase with Pushkar Shoe Haven Logo Display -->
+      <div class="lg:col-span-6 relative">
+        <div class="relative max-w-lg mx-auto">
+          <div class="absolute inset-6 rounded-full bg-gradient-to-tr from-[#C85A32]/20 via-[#D4A853]/20 to-transparent blur-2xl pointer-events-none" aria-hidden="true"></div>
+
+          <div class="relative bg-[#F5F2EC] rounded-3xl border border-[#E5DDD0] p-4 sm:p-6 shadow-xl overflow-hidden">
+            <!-- Pushkar Shoe Haven Brand Crest Displayed on Hero Shoe -->
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/90 border border-[#E5DDD0] shadow-xs">
+                <img src="/images/logo-mark.svg" alt="Pushkar Shoe Haven Crest" width="22" height="22" class="w-5.5 h-5.5">
+                <span class="text-xs font-bold tracking-wider uppercase text-[#141413]">Pushkar Shoe Haven</span>
+              </div>
+              <button type="button" id="hero-motion-toggle" class="text-xs font-medium text-[#5F5A54] hover:text-[#141413] underline underline-offset-4 cursor-pointer">
+                Pause motion
+              </button>
+            </div>
+
+            <a href="/product/<%= heroProduct.slug %>" class="block rounded-2xl overflow-hidden bg-[#F5F2EC]">
+              <img
+                src="<%= heroProduct.image_url %>"
+                alt="<%= heroProduct.name %> featured footwear"
+                width="1024"
+                height="1024"
+                fetchpriority="high"
+                class="hero-shoe-float w-full aspect-square object-cover rounded-2xl drop-shadow-xl"
+              >
+            </a>
+
+            <div class="mt-4 flex items-center justify-between gap-4 bg-white/90 backdrop-blur-xs rounded-2xl p-4 border border-[#E5DDD0]">
+              <div>
+                <p class="text-[11px] font-bold uppercase tracking-widest text-[#C85A32]">Signature Release</p>
+                <p class="font-serif text-lg font-bold text-[#141413]"><%= heroProduct.name %></p>
+              </div>
+              <div class="text-right">
+                <p class="text-base font-bold text-[#141413]"><%= formatINR(heroProduct.price) %></p>
+                <a href="/product/<%= heroProduct.slug %>" class="text-xs font-semibold text-[#C85A32] hover:underline">View Pair &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shop by Audience -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-[#C85A32]">Curated For Everyone</p>
+        <h2 class="font-serif text-3xl font-bold text-[#141413] mt-1">Shop by Department</h2>
+      </div>
+      <a href="/shop" class="text-sm font-semibold text-[#141413] hover:text-[#C85A32] underline underline-offset-4">View all 24 pairs &rarr;</a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <a href="/shop?gender=men" class="group relative rounded-2xl overflow-hidden bg-white border border-[#E5DDD0] p-6 flex items-center justify-between gap-4 hover:border-[#C85A32] transition-colors reveal-on-scroll">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#C85A32]">8 Silhouettes</span>
+          <h3 class="font-serif text-2xl font-bold text-[#141413] mt-1 group-hover:text-[#C85A32] transition-colors">Men's Footwear</h3>
+          <p class="text-sm text-[#5F5A54] mt-1">Oxfords, court sneakers, knit runners &amp; sandals.</p>
+        </div>
+        <img src="/images/shoes/mens-deccan-oxford-formal.jpg" alt="Men's Deccan Burnished Oxford" width="96" height="96" class="w-24 h-24 rounded-xl object-cover shrink-0 border border-[#E5DDD0]">
+      </a>
+
+      <a href="/shop?gender=women" class="group relative rounded-2xl overflow-hidden bg-white border border-[#E5DDD0] p-6 flex items-center justify-between gap-4 hover:border-[#C85A32] transition-colors reveal-on-scroll">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#C85A32]">10 Silhouettes</span>
+          <h3 class="font-serif text-2xl font-bold text-[#141413] mt-1 group-hover:text-[#C85A32] transition-colors">Women's Footwear</h3>
+          <p class="text-sm text-[#5F5A54] mt-1">Sculpted heels, woven flats, runners &amp; loafers.</p>
+        </div>
+        <div class="w-24 h-24 rounded-xl bg-[#F5F2EC] border border-[#E5DDD0] shrink-0 flex items-center justify-center overflow-hidden">
+          <% if (productImageExists('/images/shoes/womens-lucknow-block-heel.jpg')) { %>
+            <img src="/images/shoes/womens-lucknow-block-heel.jpg" alt="Women's Lucknow Block Heel" width="96" height="96" class="w-24 h-24 object-cover">
+          <% } else { %>
+            <img src="/images/logo-mark.svg" alt="" aria-hidden="true" width="44" height="44" class="w-11 h-11">
+          <% } %>
+        </div>
+      </a>
+
+      <a href="/shop?gender=kids" class="group relative rounded-2xl overflow-hidden bg-white border border-[#E5DDD0] p-6 flex items-center justify-between gap-4 hover:border-[#C85A32] transition-colors reveal-on-scroll">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#C85A32]">6 Silhouettes</span>
+          <h3 class="font-serif text-2xl font-bold text-[#141413] mt-1 group-hover:text-[#C85A32] transition-colors">Kids' Footwear</h3>
+          <p class="text-sm text-[#5F5A54] mt-1">Velcro sneakers, school shoes &amp; monsoon sandals.</p>
+        </div>
+        <div class="w-24 h-24 rounded-xl bg-[#F5F2EC] border border-[#E5DDD0] shrink-0 flex items-center justify-center overflow-hidden">
+          <% if (productImageExists('/images/shoes/kids-tiger-velcro-sneaker.jpg')) { %>
+            <img src="/images/shoes/kids-tiger-velcro-sneaker.jpg" alt="Kids Tiger Cub Sneaker" width="96" height="96" class="w-24 h-24 object-cover">
+          <% } else { %>
+            <img src="/images/logo-mark.svg" alt="" aria-hidden="true" width="44" height="44" class="w-11 h-11">
+          <% } %>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Shop by Category -->
+  <section class="bg-[#F2ECE1]/70 border-y border-[#E5DDD0] py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-6">
+        <p class="text-xs font-bold uppercase tracking-widest text-[#C85A32]">7 Signature Styles</p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#141413] mt-1">Browse by Category</h2>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
+        <% const categoryLabels = { sneakers: 'Sneakers', running: 'Running', formal: 'Formal', casual: 'Casual', sandals: 'Sandals', heels: 'Heels', flats: 'Flats' }; %>
+        <% categories.forEach(cat => { %>
+          <a href="/shop?category=<%= cat %>" class="bg-white hover:bg-[#141413] hover:text-[#FAF7F2] border border-[#E5DDD0] rounded-2xl px-4 py-4 text-center transition-colors group">
+            <span class="block font-serif text-base font-bold capitalize"><%= categoryLabels[cat] || cat %></span>
+            <span class="block text-xs text-[#5F5A54] group-hover:text-[#D4A853] mt-1">Shop &rarr;</span>
+          </a>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Footwear Grid -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-[#C85A32]">Handpicked Arrivals</p>
+        <h2 class="font-serif text-3xl font-bold text-[#141413] mt-1">Featured Footwear</h2>
+      </div>
+      <a href="/shop" class="inline-flex items-center px-5 py-2.5 rounded-full bg-[#141413] text-[#FAF7F2] text-xs font-semibold hover:bg-[#C85A32] transition-colors">
+        Browse All 24 Products
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <% featuredProducts.forEach(product => { %>
+        <%- include('../partials/product-card', { product }) %>
+      <% }) %>
+    </div>
+  </section>
+
+  <!-- Brand Values (Authentic, no fake ratings or claims) -->
+  <section class="bg-[#141413] text-[#FAF7F2] py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="p-6 rounded-2xl bg-[#1F1E1C] border border-[#2D2B28]">
+          <h3 class="font-serif text-xl font-bold text-[#D4A853]">Live Size &amp; Colour Inventory</h3>
+          <p class="text-sm text-[#D6C6B2] mt-2 leading-relaxed">
+            Stock is tracked individually per UK/India size and colour variant so what you add to your bag is genuinely reserved for your order.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#1F1E1C] border border-[#2D2B28]">
+          <h3 class="font-serif text-xl font-bold text-[#D4A853]">Cash on Delivery Nationwide</h3>
+          <p class="text-sm text-[#D6C6B2] mt-2 leading-relaxed">
+            Pay securely at your doorstep in INR across Indian PIN codes, with easy order cancellation anytime before dispatch.
+          </p>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#1F1E1C] border border-[#2D2B28]">
+          <h3 class="font-serif text-xl font-bold text-[#D4A853]">Original Craft &amp; Care Guides</h3>
+          <p class="text-sm text-[#D6C6B2] mt-2 leading-relaxed">
+            Read our Footwear Journal for monsoon care, road-running outsole tips, and centimetre-accurate UK/India size conversions.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Journal Posts -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-widest text-[#C85A32]">Editorial</p>
+        <h2 class="font-serif text-3xl font-bold text-[#141413] mt-1">From the Footwear Journal</h2>
+      </div>
+      <a href="/blog" class="text-sm font-semibold text-[#141413] hover:text-[#C85A32] underline underline-offset-4">Read all 5 articles &rarr;</a>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <% latestBlogs.forEach(post => { %>
+        <article class="bg-white rounded-2xl border border-[#E5DDD0] overflow-hidden flex flex-col hover:shadow-md transition-shadow reveal-on-scroll">
+          <a href="/blog/<%= post.slug %>" class="block aspect-[16/10] bg-[#F5F2EC] overflow-hidden">
+            <% if (productImageExists(post.image_url)) { %>
+              <img src="<%= post.image_url %>" alt="<%= post.title %>" loading="lazy" class="w-full h-full object-cover">
+            <% } else { %>
+              <div class="w-full h-full flex items-center justify-center bg-[#F2ECE1]">
+                <img src="/images/logo-mark.svg" alt="" aria-hidden="true" class="w-16 h-16">
+              </div>
+            <% } %>
+          </a>
+          <div class="p-5 flex-1 flex flex-col justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-[#C85A32]"><%= post.category %> &middot; <%= post.reading_time %></p>
+              <h3 class="font-serif text-lg font-bold text-[#141413] mt-1.5 leading-snug">
+                <a href="/blog/<%= post.slug %>" class="hover:text-[#C85A32]"><%= post.title %></a>
+              </h3>
+              <p class="text-sm text-[#5F5A54] mt-2 line-clamp-3"><%= post.excerpt %></p>
+            </div>
+            <a href="/blog/<%= post.slug %>" class="mt-4 inline-block text-xs font-bold uppercase tracking-wider text-[#141413] hover:text-[#C85A32]">
+              Read Article &rarr;
+            </a>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

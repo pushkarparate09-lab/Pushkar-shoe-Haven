@@ -1,0 +1,48 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="main-content" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5DDD0] pb-6 mb-8">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-widest text-[#C85A32]">Customer Profile</p>
+      <h1 class="font-serif text-3xl font-bold text-[#141413] mt-1">Hello, <%= currentUser.name %></h1>
+      <p class="text-sm text-[#5F5A54]"><%= currentUser.email %></p>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="/orders" class="px-5 py-2.5 rounded-full bg-[#F2ECE1] border border-[#E5DDD0] text-xs font-semibold hover:border-[#C85A32]">My Orders (<%= orderCount %>)</a>
+      <a href="/wishlist" class="px-5 py-2.5 rounded-full bg-[#F2ECE1] border border-[#E5DDD0] text-xs font-semibold hover:border-[#C85A32]">Wishlist (<%= wishlistIds.length %>)</a>
+      <form action="/logout" method="POST">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <button type="submit" class="px-5 py-2.5 rounded-full bg-[#141413] text-[#FAF7F2] text-xs font-semibold hover:bg-[#C85A32] cursor-pointer">Sign Out</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="bg-white rounded-2xl border border-[#E5DDD0] p-6 sm:p-8 max-w-2xl">
+    <h2 class="font-serif text-xl font-bold mb-4">Delivery Details</h2>
+    <form action="/account/update" method="POST" class="space-y-4">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <div>
+        <label for="acc-name" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1">Full Name</label>
+        <input id="acc-name" name="name" type="text" required minlength="2" value="<%= currentUser.name %>" class="form-control w-full px-4 py-2.5 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2]">
+      </div>
+
+      <div>
+        <label for="acc-contact" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1">Contact Number</label>
+        <input id="acc-contact" name="contact" type="tel" required pattern="[0-9+\-\s]{10,15}" value="<%= currentUser.contact %>" class="form-control w-full px-4 py-2.5 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2]">
+      </div>
+
+      <div>
+        <label for="acc-address" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1">Default Address</label>
+        <textarea id="acc-address" name="address" rows="3" required minlength="10" class="form-control w-full px-4 py-2.5 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2]"><%= currentUser.address %></textarea>
+      </div>
+
+      <button type="submit" class="px-6 py-3 rounded-full bg-[#141413] hover:bg-[#C85A32] text-[#FAF7F2] text-sm font-semibold cursor-pointer transition-colors">
+        Save Profile
+      </button>
+    </form>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

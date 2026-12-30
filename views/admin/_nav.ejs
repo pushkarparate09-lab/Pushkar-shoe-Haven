@@ -1,0 +1,14 @@
+<nav aria-label="Admin Navigation" class="bg-white rounded-2xl border border-[#E5DDD0] p-3 mb-8 flex flex-wrap items-center justify-between gap-3">
+  <div class="flex flex-wrap items-center gap-2 text-xs font-semibold">
+    <a href="/admin" class="px-4 py-2 rounded-full <%= currentPath === '/admin' ? 'bg-[#141413] text-[#FAF7F2]' : 'bg-[#F2ECE1] hover:bg-[#E5DDD0]' %>">Dashboard</a>
+    <a href="/admin/products" class="px-4 py-2 rounded-full <%= currentPath.startsWith('/admin/products') ? 'bg-[#141413] text-[#FAF7F2]' : 'bg-[#F2ECE1] hover:bg-[#E5DDD0]' %>">Products &amp; Stock</a>
+    <a href="/admin/orders" class="px-4 py-2 rounded-full <%= currentPath.startsWith('/admin/orders') ? 'bg-[#141413] text-[#FAF7F2]' : 'bg-[#F2ECE1] hover:bg-[#E5DDD0]' %>">Orders</a>
+    <a href="/admin/users" class="px-4 py-2 rounded-full <%= currentPath.startsWith('/admin/users') ? 'bg-[#141413] text-[#FAF7F2]' : 'bg-[#F2ECE1] hover:bg-[#E5DDD0]' %>">Users</a>
+  </div>
+  <form action="/admin/logout" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <button type="submit" class="px-4 py-2 rounded-full bg-red-50 hover:bg-red-100 text-red-800 text-xs font-semibold cursor-pointer">
+      Admin Sign Out
+    </button>
+  </form>
+</nav>

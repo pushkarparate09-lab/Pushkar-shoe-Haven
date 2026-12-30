@@ -1,0 +1,67 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-widest text-[#C85A32]">Fulfillment</p>
+      <h1 class="font-serif text-3xl font-bold text-[#141413] mt-1">Manage Orders (<%= orders.length %>)</h1>
+    </div>
+    <div class="flex flex-wrap gap-2 text-xs font-semibold">
+      <a href="/admin/orders" class="px-3.5 py-1.5 rounded-full <%= !statusFilter ? 'bg-[#141413] text-[#FAF7F2]' : 'bg-white border border-[#E5DDD0]' %>">All</a>
+      <% validStatuses.forEach(s => { %>
+        <a href="/admin/orders?status=<%= s %>" class="px-3.5 py-1.5 rounded-full <%= statusFilter === s ? 'bg-[#141413] text-[#FAF7F2]' : 'bg-white border border-[#E5DDD0]' %>"><%= s %></a>
+      <% }) %>
+    </div>
+  </div>
+
+  <%- include('./_nav') %>
+
+  <% if (orders.length === 0) { %>
+    <div class="bg-white rounded-2xl border border-[#E5DDD0] p-10 text-center text-sm text-[#5F5A54]">
+      No orders found for this filter.
+    </div>
+  <% } else { %>
+    <div class="space-y-4">
+      <% orders.forEach(o => { %>
+        <article class="bg-white rounded-2xl border border-[#E5DDD0] p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#F2ECE1] pb-3">
+            <div class="text-sm">
+              <strong class="font-mono"><%= o.order_number %></strong>
+              <span class="text-[#5F5A54] ml-2"><%= o.created_at %></span>
+              <span class="ml-2 font-bold text-[#141413]"><%= formatINR(o.total_amount) %> (COD)</span>
+            </div>
+
+            <form action="/admin/orders/<%= o.id %>/status" method="POST" class="flex items-center gap-2">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <label for="status-<%= o.id %>" class="visually-hidden">Status for <%= o.order_number %></label>
+              <select id="status-<%= o.id %>" name="status" class="px-3 py-1.5 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] text-xs font-semibold">
+                <% validStatuses.forEach(s => { %>
+                  <option value="<%= s %>" <%= o.status === s ? 'selected' : '' %>><%= s %></option>
+                <% }) %>
+              </select>
+              <button type="submit" class="px-4 py-1.5 rounded-full bg-[#141413] hover:bg-[#C85A32] text-[#FAF7F2] text-xs font-semibold cursor-pointer">
+                Update Status
+              </button>
+            </form>
+          </div>
+
+          <p class="text-xs text-[#5F5A54]">
+            <strong class="text-[#141413]"><%= o.customer_name %></strong> (<%= o.customer_email %>, <%= o.customer_contact %>) &mdash;
+            <%= o.shipping_address %>, <%= o.city %>, <%= o.state %> - <%= o.pincode %>
+          </p>
+
+          <ul class="text-xs text-[#272523] flex flex-wrap gap-2">
+            <% o.items.forEach(it => { %>
+              <li class="px-3 py-1 rounded-full bg-[#F2ECE1] border border-[#E5DDD0]">
+                <%= it.product_name %> (<%= it.size %>, <%= it.color_name %>) &times; <%= it.quantity %>
+              </li>
+            <% }) %>
+          </ul>
+        </article>
+      <% }) %>
+    </div>
+  <% } %>
+</main>
+
+<%- include('../partials/footer') %>

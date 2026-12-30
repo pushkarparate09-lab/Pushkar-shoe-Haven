@@ -1,0 +1,109 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <div class="mb-6">
+    <p class="text-xs font-bold uppercase tracking-widest text-[#C85A32]">Pushkar Shoe Haven</p>
+    <h1 class="font-serif text-3xl font-bold text-[#141413] mt-1">Admin Dashboard</h1>
+  </div>
+
+  <%- include('./_nav') %>
+
+  <!-- KPIs -->
+  <div class="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-10">
+    <div class="bg-white rounded-2xl border border-[#E5DDD0] p-5">
+      <p class="text-xs font-bold uppercase tracking-wider text-[#5F5A54]">Revenue</p>
+      <p class="font-serif text-2xl font-bold text-[#141413] mt-1"><%= formatINR(stats.totalRevenue) %></p>
+    </div>
+    <div class="bg-white rounded-2xl border border-[#E5DDD0] p-5">
+      <p class="text-xs font-bold uppercase tracking-wider text-[#5F5A54]">Total Orders</p>
+      <p class="font-serif text-2xl font-bold text-[#141413] mt-1"><%= stats.totalOrders %></p>
+    </div>
+    <div class="bg-white rounded-2xl border border-[#E5DDD0] p-5">
+      <p class="text-xs font-bold uppercase tracking-wider text-[#5F5A54]">To Ship</p>
+      <p class="font-serif text-2xl font-bold text-[#C85A32] mt-1"><%= stats.pendingOrders %></p>
+    </div>
+    <div class="bg-white rounded-2xl border border-[#E5DDD0] p-5">
+      <p class="text-xs font-bold uppercase tracking-wider text-[#5F5A54]">Active Shoes</p>
+      <p class="font-serif text-2xl font-bold text-[#141413] mt-1"><%= stats.totalProducts %></p>
+    </div>
+    <div class="bg-white rounded-2xl border border-[#E5DDD0] p-5">
+      <p class="text-xs font-bold uppercase tracking-wider text-[#5F5A54]">Customers</p>
+      <p class="font-serif text-2xl font-bold text-[#141413] mt-1"><%= stats.totalUsers %></p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <!-- Recent Orders -->
+    <section class="bg-white rounded-2xl border border-[#E5DDD0] p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-serif text-xl font-bold">Recent Orders</h2>
+        <a href="/admin/orders" class="text-xs font-semibold text-[#C85A32] hover:underline">Manage All &rarr;</a>
+      </div>
+      <% if (recentOrders.length === 0) { %>
+        <p class="text-sm text-[#5F5A54]">No orders yet.</p>
+      <% } else { %>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <caption class="visually-hidden">Recent customer orders</caption>
+            <thead>
+              <tr class="border-b border-[#E5DDD0] text-[#5F5A54]">
+                <th scope="col" class="py-2 pr-3">Order #</th>
+                <th scope="col" class="py-2 pr-3">Customer</th>
+                <th scope="col" class="py-2 pr-3">Total</th>
+                <th scope="col" class="py-2">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#F2ECE1]">
+              <% recentOrders.forEach(o => { %>
+                <tr>
+                  <td class="py-2.5 pr-3 font-mono font-semibold"><%= o.order_number %></td>
+                  <td class="py-2.5 pr-3"><%= o.customer_name %></td>
+                  <td class="py-2.5 pr-3 font-semibold"><%= formatINR(o.total_amount) %></td>
+                  <td class="py-2.5"><span class="px-2 py-0.5 rounded-full bg-[#F2ECE1] font-semibold"><%= o.status %></span></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </section>
+
+    <!-- Low Stock Variants -->
+    <section class="bg-white rounded-2xl border border-[#E5DDD0] p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-serif text-xl font-bold">Low Stock Variants (&le; 5)</h2>
+        <a href="/admin/products" class="text-xs font-semibold text-[#C85A32] hover:underline">Manage Stock &rarr;</a>
+      </div>
+      <% if (lowStockVariants.length === 0) { %>
+        <p class="text-sm text-[#5F5A54]">All size &amp; colour variants are well stocked.</p>
+      <% } else { %>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <caption class="visually-hidden">Low stock product variants</caption>
+            <thead>
+              <tr class="border-b border-[#E5DDD0] text-[#5F5A54]">
+                <th scope="col" class="py-2 pr-3">Product</th>
+                <th scope="col" class="py-2 pr-3">Size &middot; Colour</th>
+                <th scope="col" class="py-2 pr-3">Stock</th>
+                <th scope="col" class="py-2">Edit</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#F2ECE1]">
+              <% lowStockVariants.forEach(v => { %>
+                <tr>
+                  <td class="py-2.5 pr-3 font-semibold"><%= v.product_name %></td>
+                  <td class="py-2.5 pr-3"><%= v.size %> &middot; <%= v.color_name %></td>
+                  <td class="py-2.5 pr-3 font-bold <%= v.stock === 0 ? 'text-red-700' : 'text-amber-800' %>"><%= v.stock %></td>
+                  <td class="py-2.5"><a href="/admin/products/<%= v.product_id %>/edit" class="text-[#C85A32] underline">Restock</a></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </section>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

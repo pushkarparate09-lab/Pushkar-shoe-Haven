@@ -1,0 +1,186 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<%
+  const inWishlist = wishlistIds && wishlistIds.includes(product.id);
+  const hasRealImg = productImageExists(product.image_url);
+  const primaryColor = (product.colors && product.colors[0]) ? product.colors[0].hex : '#C85A32';
+%>
+
+<main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+  <!-- Breadcrumb -->
+  <nav aria-label="Breadcrumb" class="text-xs text-[#5F5A54] mb-6 flex items-center gap-2 flex-wrap">
+    <a href="/" class="hover:text-[#141413]">Home</a>
+    <span aria-hidden="true">/</span>
+    <a href="/shop?gender=<%= product.gender %>" class="capitalize hover:text-[#141413]"><%= product.gender %></a>
+    <span aria-hidden="true">/</span>
+    <a href="/shop?category=<%= product.category %>" class="capitalize hover:text-[#141413]"><%= product.category %></a>
+    <span aria-hidden="true">/</span>
+    <span class="text-[#141413] font-semibold"><%= product.name %></span>
+  </nav>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+    <!-- Image Showcase with Pushkar Shoe Haven Logo Display -->
+    <div class="lg:col-span-6">
+      <div class="relative aspect-square rounded-3xl bg-[#F5F2EC] border border-[#E5DDD0] overflow-hidden shadow-md">
+        <% if (hasRealImg) { %>
+          <img src="<%= product.image_url %>" alt="<%= product.name %> studio view" class="w-full h-full object-cover">
+        <% } else { %>
+          <div class="w-full h-full flex flex-col items-center justify-center relative" style="background: radial-gradient(circle at 50% 42%, #FAF7F2 0%, #EAE3D5 78%);">
+            <div class="w-56 h-56 rounded-full opacity-25 blur-2xl" style="background-color: <%= primaryColor %>;"></div>
+            <img src="/images/logo-mark.svg" alt="<%= product.name %>" class="w-28 h-28 drop-shadow-md relative z-10">
+          </div>
+        <% } %>
+
+        <!-- Signature Pushkar Shoe Haven Crest on Shoe Showcase -->
+        <div class="shoe-brand-crest absolute top-4 left-4 px-3 py-1.5 rounded-full flex items-center gap-2 shadow-sm">
+          <img src="/images/logo-mark.svg" alt="" aria-hidden="true" width="22" height="22" class="w-5.5 h-5.5">
+          <span class="text-xs font-bold tracking-wider uppercase text-[#141413]">Pushkar Shoe Haven</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Purchase Panel -->
+    <div class="lg:col-span-6 space-y-6">
+      <div>
+        <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-[#C85A32]">
+          <span><%= product.gender %></span>
+          <span>&middot;</span>
+          <span><%= product.category %></span>
+        </div>
+        <h1 class="font-serif text-3xl sm:text-4xl font-bold text-[#141413] mt-1.5"><%= product.name %></h1>
+        <p class="text-2xl font-bold text-[#141413] mt-3"><%= formatINR(product.price) %> <span class="text-xs font-normal text-[#5F5A54]">Inclusive of all taxes &middot; COD Available</span></p>
+      </div>
+
+      <p class="text-sm sm:text-base text-[#272523] leading-relaxed"><%= product.description %></p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs bg-[#F2ECE1] rounded-2xl p-4 border border-[#E5DDD0]">
+        <div>
+          <span class="font-bold uppercase tracking-wider text-[#5F5A54] block">Upper Material</span>
+          <span class="text-[#141413] font-medium mt-0.5 block"><%= product.material %></span>
+        </div>
+        <div>
+          <span class="font-bold uppercase tracking-wider text-[#5F5A54] block">Outsole Construction</span>
+          <span class="text-[#141413] font-medium mt-0.5 block"><%= product.sole %></span>
+        </div>
+      </div>
+
+      <!-- Variant Selection Form -->
+      <form action="/cart/add" method="POST" id="add-to-cart-form" class="space-y-5 bg-white rounded-2xl border border-[#E5DDD0] p-5 sm:p-6">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <input type="hidden" name="productId" value="<%= product.id %>">
+
+        <!-- Colour Selector -->
+        <fieldset>
+          <legend class="text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-2">1. Select Colour</legend>
+          <div class="flex flex-wrap gap-2.5">
+            <% product.colors.forEach((col, idx) => { %>
+              <label class="cursor-pointer">
+                <input type="radio" name="colorName" value="<%= col.name %>" class="peer visually-hidden" <%= idx === 0 ? 'checked' : '' %> required>
+                <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-[#E5DDD0] bg-[#FAF7F2] text-xs font-semibold peer-checked:border-[#141413] peer-checked:bg-[#141413] peer-checked:text-[#FAF7F2] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-[#C85A32]">
+                  <span class="w-3.5 h-3.5 rounded-full border border-black/20" style="background-color: <%= col.hex %>;"></span>
+                  <%= col.name %>
+                </span>
+              </label>
+            <% }) %>
+          </div>
+        </fieldset>
+
+        <!-- Size Selector -->
+        <fieldset>
+          <div class="flex items-center justify-between mb-2">
+            <legend class="text-xs font-bold uppercase tracking-wider text-[#5F5A54]">2. Select Size (UK / India)</legend>
+            <button type="button" data-open-size-guide class="text-xs font-semibold text-[#C85A32] hover:underline cursor-pointer">Open Size Guide</button>
+          </div>
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-2" id="size-radio-grid">
+            <% product.sizes.forEach((size, idx) => { %>
+              <label class="cursor-pointer">
+                <input type="radio" name="size" value="<%= size %>" class="peer visually-hidden" <%= idx === 0 ? 'checked' : '' %> required>
+                <span class="block text-center py-2.5 px-2 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] text-xs font-bold peer-checked:border-[#C85A32] peer-checked:bg-[#C85A32] peer-checked:text-white peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-[#141413]">
+                  <%= size %>
+                </span>
+              </label>
+            <% }) %>
+          </div>
+        </fieldset>
+
+        <!-- Live Variant Stock Indicator -->
+        <div class="flex items-center justify-between gap-4 text-sm">
+          <div id="variant-stock-status" role="status" aria-live="polite" class="font-medium text-[#272523]">
+            Checking stock...
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="qty-input" class="text-xs font-bold uppercase tracking-wider text-[#5F5A54]">Qty</label>
+            <input id="qty-input" name="quantity" type="number" min="1" max="10" value="1" class="w-20 px-3 py-2 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] text-center font-semibold">
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <button type="submit" id="add-to-bag-btn" class="flex-1 py-3.5 px-6 rounded-full bg-[#141413] hover:bg-[#C85A32] text-[#FAF7F2] font-semibold text-sm cursor-pointer transition-colors">
+            Add to Shopping Bag
+          </button>
+        </div>
+      </form>
+
+      <!-- Wishlist Button -->
+      <form action="/wishlist/toggle" method="POST">
+        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+        <input type="hidden" name="productId" value="<%= product.id %>">
+        <input type="hidden" name="redirectTo" value="/product/<%= product.slug %>">
+        <button type="submit" aria-pressed="<%= inWishlist ? 'true' : 'false' %>" class="w-full py-3 px-6 rounded-full border border-[#E5DDD0] bg-white hover:bg-[#F2ECE1] text-sm font-semibold cursor-pointer transition-colors">
+          <%= inWishlist ? 'Saved in Wishlist (Remove)' : 'Save to Wishlist' %>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Related Products -->
+  <% if (relatedProducts && relatedProducts.length > 0) { %>
+    <section class="mt-16 pt-10 border-t border-[#E5DDD0]">
+      <h2 class="font-serif text-2xl font-bold text-[#141413] mb-6">You May Also Like</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <% relatedProducts.forEach(rel => { %>
+          <%- include('../partials/product-card', { product: rel }) %>
+        <% }) %>
+      </div>
+    </section>
+  <% } %>
+</main>
+
+<script id="variants-data" type="application/json"><%- JSON.stringify(product.variants) %></script>
+<script>
+  (() => {
+    const raw = document.getElementById('variants-data')?.textContent || '[]';
+    const variants = JSON.parse(raw);
+    const form = document.getElementById('add-to-cart-form');
+    const stockEl = document.getElementById('variant-stock-status');
+    const qtyEl = document.getElementById('qty-input');
+    const submitBtn = document.getElementById('add-to-bag-btn');
+
+    function updateVariantStock() {
+      const color = form.querySelector('input[name="colorName"]:checked')?.value;
+      const size = form.querySelector('input[name="size"]:checked')?.value;
+      const match = variants.find((v) => v.color_name === color && v.size === size);
+      const stock = match ? Number(match.stock) : 0;
+
+      if (stock > 0) {
+        stockEl.textContent = stock <= 3 ? `Only ${stock} left in ${size} (${color})` : `In stock (${stock} available in ${size})`;
+        stockEl.className = 'font-medium text-emerald-800';
+        qtyEl.max = String(Math.min(10, stock));
+        if (Number(qtyEl.value) > stock) qtyEl.value = String(stock);
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+      } else {
+        stockEl.textContent = `Out of stock for ${size} in ${color}`;
+        stockEl.className = 'font-medium text-red-700';
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+      }
+    }
+
+    form.addEventListener('change', updateVariantStock);
+    updateVariantStock();
+  })();
+</script>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,16 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="main-content" class="flex-1 max-w-xl w-full mx-auto px-4 py-16 text-center">
+  <div class="bg-white rounded-3xl border border-[#E5DDD0] p-8 sm:p-10 space-y-4">
+    <p class="text-xs font-bold uppercase tracking-widest text-[#C85A32]">Error <%= statusCode %></p>
+    <h1 class="font-serif text-3xl font-bold text-[#141413]"><%= title %></h1>
+    <p class="text-sm text-[#5F5A54]"><%= message %></p>
+    <div class="pt-3 flex justify-center gap-3">
+      <a href="/" class="px-6 py-3 rounded-full bg-[#141413] text-[#FAF7F2] text-xs font-semibold hover:bg-[#C85A32] transition-colors">Back to Home</a>
+      <a href="/shop" class="px-6 py-3 rounded-full bg-[#F2ECE1] text-[#141413] text-xs font-semibold hover:bg-[#E5DDD0] transition-colors">Browse Shoes</a>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

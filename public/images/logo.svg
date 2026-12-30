@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 64" width="280" height="64" role="img" aria-label="Pushkar Shoe Haven">
+  <defs>
+    <path id="topArcSm" d="M 11,32 A 21,21 0 1,1 53,32" />
+    <path id="bottomArcSm" d="M 9.5,33.5 A 22.5,22.5 0 0,0 54.5,33.5" />
+    <linearGradient id="shoeBodySm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#1E3A8A"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Circular Logo Emblem -->
+  <circle cx="32" cy="32" r="30" fill="#0E2954"/>
+  <circle cx="32" cy="32" r="27.5" fill="#7BE3F2"/>
+  <circle cx="32" cy="32" r="25.5" fill="#E8FAFD"/>
+  <circle cx="32" cy="32" r="16.5" fill="#8AE8F5" stroke="#0E2954" stroke-width="1.5"/>
+
+  <text fill="#0E2954" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="5.6" font-weight="900" letter-spacing="0.9">
+    <textPath href="#topArcSm" startOffset="50%" text-anchor="middle">PUSHKAR</textPath>
+  </text>
+  <text fill="#0E2954" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="4.6" font-weight="800" letter-spacing="0.8">
+    <textPath href="#bottomArcSm" startOffset="50%" text-anchor="middle">SHOE HAVEN</textPath>
+  </text>
+
+  <g transform="translate(15, 25) rotate(-12) scale(0.4)">
+    <path d="M4 26 C8 22 14 10 22 8 C28 7 32 14 44 17 C50 18 54 22 53 27 L4 27 Z" fill="url(#shoeBodySm)" stroke="#0E2954" stroke-width="2.6"/>
+    <path d="M3 27 L54 27 C55 30 53 32 49 32 L6 32 C3 32 2 30 3 27 Z" fill="#FFFFFF" stroke="#0E2954" stroke-width="2.4"/>
+  </g>
+  <g transform="translate(28, 26.5) rotate(12) scale(0.4)">
+    <path d="M4 27 C8 22 15 10 23 8 C30 7 34 14 46 17 C53 18 57 22 56 27 L4 27 Z" fill="url(#shoeBodySm)" stroke="#0E2954" stroke-width="2.6"/>
+    <path d="M3 27 L57 27 C58 31 55 33 51 33 L6 33 C3 33 2 30 3 27 Z" fill="#FFFFFF" stroke="#0E2954" stroke-width="2.4"/>
+  </g>
+
+  <!-- Wordmark -->
+  <text x="72" y="29" font-family="Georgia, 'Times New Roman', serif" font-size="20" font-weight="700" letter-spacing="0.8" fill="#0E2954">PUSHKAR</text>
+  <text x="73" y="47" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="11.5" font-weight="800" letter-spacing="3.2" fill="#C85A32">SHOE HAVEN</text>
+</svg>

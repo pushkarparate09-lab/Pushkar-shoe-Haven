@@ -1,0 +1,38 @@
+{
+  "name": "pushkar-shoe-haven",
+  "version": "1.0.0",
+  "description": "Pushkar Shoe Haven - Footwear E-Commerce Web App for India",
+  "main": "server.js",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "build:css": "npx @tailwindcss/cli -i ./src/styles/input.css -o ./public/css/styles.css --minify",
+    "build": "npm run build:css",
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": [
+    "footwear",
+    "ecommerce",
+    "india",
+    "shoes",
+    "express",
+    "sqlite"
+  ],
+  "author": "Pushkar",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "ejs": "^5.0.1",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "multer": "^2.1.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.2.2",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.2.2"
+  }
+}

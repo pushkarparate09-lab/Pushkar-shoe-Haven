@@ -1,0 +1,125 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+  <div class="flex flex-wrap items-end justify-between gap-4 border-b border-[#E5DDD0] pb-6 mb-8">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-widest text-[#C85A32]">Pushkar Shoe Haven Catalog</p>
+      <h1 class="font-serif text-3xl sm:text-4xl font-bold text-[#141413] mt-1">
+        <%= filters.gender ? (filters.gender.charAt(0).toUpperCase() + filters.gender.slice(1) + "'s ") : '' %><%= filters.category ? (filters.category.charAt(0).toUpperCase() + filters.category.slice(1)) : 'All Footwear' %>
+      </h1>
+      <p class="text-sm text-[#5F5A54] mt-1">Showing <%= products.length %> <%= products.length === 1 ? 'pair' : 'pairs' %></p>
+    </div>
+
+    <button type="button" data-open-size-guide class="px-4 py-2.5 rounded-full bg-white border border-[#E5DDD0] hover:border-[#C85A32] text-xs font-semibold cursor-pointer">
+      UK / India Size Guide
+    </button>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <!-- Filters Sidebar -->
+    <aside class="lg:col-span-3">
+      <search>
+        <form action="/shop" method="GET" class="bg-white rounded-2xl border border-[#E5DDD0] p-5 space-y-5 sticky top-24">
+          <div class="flex items-center justify-between">
+            <h2 class="font-serif text-lg font-bold">Filter &amp; Sort</h2>
+            <a href="/shop" class="text-xs font-semibold text-[#C85A32] hover:underline">Reset all</a>
+          </div>
+
+          <div>
+            <label for="filter-q" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1.5">Search</label>
+            <input id="filter-q" name="q" type="search" value="<%= filters.q || '' %>" placeholder="Name, material, style..." class="form-control w-full px-3 py-2 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2]">
+          </div>
+
+          <div>
+            <label for="filter-gender" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1.5">Department</label>
+            <select id="filter-gender" name="gender" class="form-control w-full px-3 py-2 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2]">
+              <option value="">All (Men, Women, Kids)</option>
+              <% filterOptions.genders.forEach(g => { %>
+                <option value="<%= g %>" <%= filters.gender === g ? 'selected' : '' %>><%= g.charAt(0).toUpperCase() + g.slice(1) %></option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div>
+            <label for="filter-category" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1.5">Category</label>
+            <select id="filter-category" name="category" class="form-control w-full px-3 py-2 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2]">
+              <option value="">All Categories</option>
+              <% filterOptions.categories.forEach(c => { %>
+                <option value="<%= c %>" <%= filters.category === c ? 'selected' : '' %>><%= c.charAt(0).toUpperCase() + c.slice(1) %></option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div>
+            <label for="filter-size" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1.5">UK / India Size</label>
+            <select id="filter-size" name="size" class="form-control w-full px-3 py-2 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2]">
+              <option value="">Any Available Size</option>
+              <% filterOptions.sizes.forEach(s => { %>
+                <option value="<%= s %>" <%= filters.size === s ? 'selected' : '' %>><%= s %></option>
+              <% }) %>
+            </select>
+          </div>
+
+          <div>
+            <label for="filter-color" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1.5">Colour</label>
+            <select id="filter-color" name="color" class="form-control w-full px-3 py-2 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2]">
+              <option value="">Any Colour</option>
+              <% filterOptions.colors.forEach(col => { %>
+                <option value="<%= col.color_name %>" <%= filters.color === col.color_name ? 'selected' : '' %>><%= col.color_name %></option>
+              <% }) %>
+            </select>
+          </div>
+
+          <fieldset>
+            <legend class="text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1.5">Price Range (&#8377;)</legend>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label for="filter-min" class="visually-hidden">Minimum Price</label>
+                <input id="filter-min" name="minPrice" type="number" min="0" step="100" value="<%= filters.minPrice || '' %>" placeholder="Min ₹" class="form-control w-full px-3 py-2 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] text-sm">
+              </div>
+              <div>
+                <label for="filter-max" class="visually-hidden">Maximum Price</label>
+                <input id="filter-max" name="maxPrice" type="number" min="0" step="100" value="<%= filters.maxPrice || '' %>" placeholder="Max ₹" class="form-control w-full px-3 py-2 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2] text-sm">
+              </div>
+            </div>
+          </fieldset>
+
+          <div>
+            <label for="filter-sort" class="block text-xs font-bold uppercase tracking-wider text-[#5F5A54] mb-1.5">Sort By</label>
+            <select id="filter-sort" name="sort" class="form-control w-full px-3 py-2 rounded-xl border border-[#E5DDD0] bg-[#FAF7F2]">
+              <option value="featured" <%= (!filters.sort || filters.sort === 'featured') ? 'selected' : '' %>>Featured</option>
+              <option value="price_asc" <%= filters.sort === 'price_asc' ? 'selected' : '' %>>Price: Low to High</option>
+              <option value="price_desc" <%= filters.sort === 'price_desc' ? 'selected' : '' %>>Price: High to Low</option>
+              <option value="newest" <%= filters.sort === 'newest' ? 'selected' : '' %>>Newest Arrivals</option>
+              <option value="name_asc" <%= filters.sort === 'name_asc' ? 'selected' : '' %>>Name: A to Z</option>
+            </select>
+          </div>
+
+          <button type="submit" class="w-full py-3 rounded-full bg-[#141413] hover:bg-[#C85A32] text-[#FAF7F2] font-semibold text-sm cursor-pointer transition-colors">
+            Apply Filters
+          </button>
+        </form>
+      </search>
+    </aside>
+
+    <!-- Product Grid -->
+    <section class="lg:col-span-9" aria-label="Product catalog">
+      <% if (products.length === 0) { %>
+        <div class="bg-white rounded-2xl border border-[#E5DDD0] p-10 text-center space-y-4">
+          <h2 class="font-serif text-2xl font-bold text-[#141413]">No matching footwear found</h2>
+          <p class="text-sm text-[#5F5A54] max-w-md mx-auto">Try clearing one or more size, colour, or price filters to explore our full 24-pair catalog.</p>
+          <a href="/shop" class="inline-flex px-6 py-3 rounded-full bg-[#141413] text-[#FAF7F2] text-sm font-semibold">Show All Footwear</a>
+        </div>
+      <% } else { %>
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+          <% products.forEach(product => { %>
+            <%- include('../partials/product-card', { product }) %>
+          <% }) %>
+        </div>
+      <% } %>
+    </section>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

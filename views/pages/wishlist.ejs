@@ -1,0 +1,28 @@
+<%- include('../partials/head') %>
+<%- include('../partials/header') %>
+
+<main id="main-content" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+  <div class="flex items-end justify-between border-b border-[#E5DDD0] pb-6 mb-8">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-widest text-[#C85A32]">Saved Pairs</p>
+      <h1 class="font-serif text-3xl font-bold text-[#141413] mt-1">My Wishlist</h1>
+    </div>
+    <a href="/shop" class="text-sm font-semibold text-[#C85A32] hover:underline">Continue Shopping &rarr;</a>
+  </div>
+
+  <% if (products.length === 0) { %>
+    <div class="bg-white rounded-2xl border border-[#E5DDD0] p-10 text-center space-y-4">
+      <h2 class="font-serif text-2xl font-bold">Your wishlist is empty</h2>
+      <p class="text-sm text-[#5F5A54]">Tap the heart icon on any shoe to save your favourite pairs here.</p>
+      <a href="/shop" class="inline-flex px-6 py-3 rounded-full bg-[#141413] text-[#FAF7F2] text-sm font-semibold">Explore Footwear</a>
+    </div>
+  <% } else { %>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <% products.forEach(product => { %>
+        <%- include('../partials/product-card', { product }) %>
+      <% }) %>
+    </div>
+  <% } %>
+</main>
+
+<%- include('../partials/footer') %>
